@@ -163,9 +163,9 @@ func parseRedisAddr(addr string) string {
 }
 
 func initDB() (*gorm.DB, error) {
-	dsn := os.Getenv("DATABASE_URL")
+	dsn := os.Getenv("PROFILE_DATABASE_URL")
 	if dsn == "" {
-		return nil, fmt.Errorf("DATABASE_URL not set")
+		return nil, fmt.Errorf("PROFILE_DATABASE_URL not set")
 	}
 
 	db, err := gorm.Open(postgres.Open(dsn), &gorm.Config{
